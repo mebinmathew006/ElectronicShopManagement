@@ -1,0 +1,45 @@
+{% include 'staffheader.html' %}
+
+
+<div class="main-banner header-text" id="top">
+        <div class="Modern-Slider">
+          <!-- Item -->
+          <div class="item">
+            <div class="img-fill" style="height: auto;">
+                <img src="/static/assets/images/e6.jpg" alt="">
+                <div class="text-content">
+                  <!-- <h3>  Chat Bot For College </h3> -->
+<form method="post">
+	<center>
+	<h1 style="margin-top: -10em">UPDATE CONDTION AND WORKS</h1>
+	<table>
+		
+		
+			{% if data['work'] %}
+			<tr>
+			<th>CONDITION</th>
+			<td><input type="text" name="condition" value="{{data['work'][0]['condition']}}"></td>
+			</tr>
+	
+			{% else %}
+		
+			<tr>
+			<th>CONDITION</th>
+			<td><textarea name="condition" class="form-control"></textarea></td>
+			</tr>
+			<tr>
+	
+			{% endif %}
+		<tr>
+			<td colspan="2" align="center"><input type="submit" name="submit" class="btn btn-primary"></td>
+		</tr>
+	</table>
+</center>
+</form>
+  </div>
+            </div>
+          </div>
+        
+        </div>
+    </div>
+{% include 'footer.html' %}

@@ -1,0 +1,65 @@
+{% include 'customerheader.html' %}
+
+<div class="main-banner header-text" id="top">
+        <div class="Modern-Slider">
+          <!-- Item -->
+          <div class="item">
+            <div class="img-fill" style="height: auto;">
+                <img src="/static/assets/images/e6.jpg" alt="">
+                <div class="text-content">
+<form method="post">
+<center>
+	<h1 style="margin-top: 5em">SEND REQUEST TO REPAIR</h1>
+	<table class="table">
+		<tr>
+			<th>MODEL NO.</th>
+			<td><input type="text" name="mno" class="form-control"></td>
+		</tr>
+		<tr>
+			<th>SUBJECT</th>
+			<td><input type="text" name="subject" class="form-control"></td>
+		</tr>
+		<tr>
+			<th>FAULTS</th>
+			<td><input type="text" name="faults" class="form-control"></td>
+		</tr>	
+	</table>
+
+
+		<h1>INITIAL PAYMENT </h1>
+		<table class="table" style="width: 600px" bgcolor="white">
+			<tr>
+				<th colspan="2" align="left">Payment Details</th>
+			</tr>
+			<tr>
+				<th align="left">CARD NUMBER</th>
+				<td colspan="2"><input type="text" name="cardno" class="form-control"><td>
+			</tr>
+			<tr>
+				<th>EXP DATE</th>
+				<th align="center">CV</th>
+			</tr>
+			<tr>
+				<td><input type="text" name="monthdate" class="form-control"></td>
+				<td><input type="text" name="cv" class="form-control"></td>
+			</tr>
+			<tr>
+				<th>AMOUNT</th>
+				<td class="btn btn-warning" align="center">300</td>
+			<tr>
+				<td colspan="2" align="center"><input type="submit" name="pay" value="CONFIRM PAYMENT" class="btn btn-primary"></td>
+			</tr>
+		</table>
+	</table>
+</center>
+</form>
+                </div>
+            </div>
+          </div>
+         
+          
+          <!-- // Item -->
+        </div>
+</div>
+
+{% include 'footer.html' %}

@@ -1,0 +1,47 @@
+{% include 'customerheader.html' %}
+
+<div class="main-banner header-text" id="top">
+        <div class="Modern-Slider">
+          <!-- Item -->
+          <div class="item">
+            <div class="img-fill">
+                <img src="/static/assets/images/e6.jpg" alt="">
+                <div class="text-content">
+<center>
+{% if data['device'] %}
+		<h1>VIEW DEVICES</h1>
+		<table class="table" width="600px">
+			<tr>
+				<th>SL.NO</th>
+				<th>DEVICE NAME</th>
+				<th>BRAND NAME</th>
+				<th>CATEGORY</th>
+				<th>SUBCATEGORY</th>
+
+
+			</tr>
+			{% for row in data['device'] %}
+			<tr>
+				<td>{{loop.index}}</td>
+				<td>{{row['devicename']}}</td>
+				<td>{{ row['brand_name'] }}</td>
+				<TD>{{row['category']}}</TD>
+				<td>{{row['subcategory']}}</td>
+				<td><a href="customer_send_rqst?did={{row['device_id']}}" class="btn btn-info">SEND REQUEST TO REPAIR</a></td>
+			</tr>
+			{% endfor%}
+		</table>
+		{% else %}
+		<h2>NO DEVICES ADDED </h2>
+		{% endif %}
+</center>
+                </div>
+            </div>
+          </div>
+         
+          
+          <!-- // Item -->
+        </div>
+</div>
+
+{% include 'footer.html' %}

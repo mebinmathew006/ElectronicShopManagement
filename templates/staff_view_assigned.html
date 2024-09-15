@@ -1,0 +1,103 @@
+{%  include 'staffheader.html' %}
+
+<div class="main-banner header-text" id="top">
+        <div class="Modern-Slider">
+          <!-- Item -->
+          <div class="item">
+            <div class="img-fill" style="height: auto;">
+                <img src="/static/assets/images/e6.jpg" alt="">
+                <div class="text-content">
+                  <!-- <h3>  Chat Bot For College </h3> -->
+<center>
+
+<form method="post">
+ {% if data['setamt']%}
+ <h1 style="margin-top: -10em">SET AMOUNT TO PAY</h1>
+ <table>
+ 	<tr>
+ 		<th>AMOUNT</th>
+ 		<td><input type="text" name="amt" value="{{data['setamt'][0]['amount']}}" class="form-control"></td>
+ 	</tr>
+ 	<tr>
+ 		<td colspan="2" align="center"><input type="submit" name="set" value="SET AMOUNT" class="btn btn-primary"></td>
+ 	</tr>
+ </table>
+
+{% elif data['rid'] %}
+
+<h1 style="margin-top: -10em">UPDATE STATUS</h1>
+<table>
+	<tr>
+		<th>STATUS</th>
+		<td>
+			<select name="upsta" class="form-control">
+				<option>pickuped</option>
+				<option>ready</option>
+				<option>delivered</option>
+			</select>
+		</td>
+	</tr>
+	<tr>
+		<td colspan="2" align="center"><input type="submit" name="submit" value="UPDATE STATUS" class="btn btn-primary"></td>
+	</tr>
+</table>
+
+</form>
+
+{% elif data['request'] %}
+		<h1 style="margin-top: -10em">VIEW ASSINED REQUESTS</h1>
+		<div style="overflow-x: auto;">
+		<table class="table"  bgcolor="white">
+			<tr>
+				<th>SL.NO</th>
+				<th>CUSTOMER NAME</th>
+				<th>PHONE</th>
+				<th>EMAIL</th>
+				<th>DEVICE NAME</th>
+				<th>BRAND NAME</th>
+				<th>CATEGORY</th>
+				<th>SUBCATEGORY</th>
+				<TH>SUBJECT</TH>
+				<TH>FAULTS</TH>
+				<th>AMOUNT</th>
+				<th>STATUS</th>
+				
+			
+			</tr>
+			{% for row in data['request'] %}
+			<tr>
+				<td>{{loop.index}}</td>
+				<td>{{row['firstname']}} {{row['lastname']}}</td>
+				<td>{{ row['phone'] }}</td>
+				<TD>{{row['email']}}</TD>
+				<td>{{row['devicename']}}</td>
+				<td>{{row['brand_name']}}</td>
+				<td>{{row['category']}}</td>
+				<td>{{row['subcategory']}}</td>
+				<td>{{row['subject']}}</td>
+				<td>{{row['faults']}}</td>
+				<td>{{row['amount']}}</td>
+				<td>{{row['astatus']}}</td>
+				{%  if row['astatus'] !='delivered'%}
+				<td><a href="?action=upsta&rid={{row['request_id']}}" class="btn btn-warning">UPDATE STATUS</a></td>
+				{% endif %}
+				{% if row['astatus'] not in('paid','delivered') %}
+				<td><a href="staff_update_work?rid={{row['request_id']}}" class="btn btn-info">UPDATE CONDITION/WORKS</a></td>		
+				<td><a href="?action=setamt&rid={{row['request_id']}}" class="btn btn-primary">AMOUNT TO PAY</a></td>
+				{% endif %}
+			</tr>
+			{% endfor%}
+		</table>
+		</div>
+		{% else %}
+		<h2>NO ASSINGNED REQUESTS </h2>
+		{% endif %}
+		</form>
+</center>
+  </div>
+            </div>
+          </div>
+        
+        </div>
+    </div>
+{% include 'footer.html' %}

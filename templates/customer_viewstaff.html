@@ -1,0 +1,50 @@
+{% include 'customerheader.html' %}
+
+<div class="main-banner header-text" id="top">
+        <div class="Modern-Slider">
+          <!-- Item -->
+          <div class="item">
+            <div class="img-fill">
+                <img src="/static/assets/images/e6.jpg" alt="">
+                <div class="text-content">
+
+<center>
+	<form method="post">
+
+{% if data['staff'] %}
+		<h1>ASSIGNED STAFF DETAILS</h1>
+		<table class="table" width="600px" bgcolor="white">
+			<tr>
+				<th>FIRST NAME</th>
+				<th>LAST NAME</th>
+				<th>PLACE</th>
+				<th>PHONE</th>
+				<th>EMAIL</th>
+				<th>DESIGNATION</th>
+			</tr>
+			{% for row in data['staff'] %}
+			<tr>
+				<td>{{ row['firstname'] }}</td>
+				<td>{{row ['lastname']}}</td>
+				<td>{{ row['place']}}</td>
+				<td>{{row['phone']}}</td>
+				<td>{{row['email']}}</td>
+				<td>{{row['designation']}}</td>
+			</tr>
+			{% endfor%}
+		</table>
+		{% else %}
+		<h2>NO STAFFS ASSINGND</h2>
+		{% endif %}
+
+</center>
+                </div>
+            </div>
+          </div>
+         
+          
+          <!-- // Item -->
+        </div>
+</div>
+                
+{% include 'footer.html' %}

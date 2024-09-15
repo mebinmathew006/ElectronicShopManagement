@@ -1,0 +1,145 @@
+
+{% include 'adminheader.html' %}
+<div class="main-banner header-text" id="top">
+        <div class="Modern-Slider">
+          <!-- Item -->
+          <div class="item">
+            <div class="img-fill" style="height: auto;">
+                <img src="/static/assets/images/e6.jpg" alt="">
+                <div class="text-content">
+                  <!-- <h3>  Chat Bot For College </h3> -->
+                  <center>
+                  	<br>
+                  <form method="post">
+		{% if data['updater'] %}
+		<h1 style="margin-top: -10em">UPDATE STAFF</h1>
+
+		<table class="table" style="width: 600px;font-size: 20px">
+		<tr>
+			<th>FIRST NAME</th>
+			<td><input type="text" name="fname"  class="form-control" value="{{data['updater'][0]['firstname']}}" readonly></td>
+		</tr>
+		<tr>
+			<th>LAST NAME</th>
+			<td><input type="text" name="lname"  class="form-control" id="lat"  value="{{data['updater'][0]['lastname']}}" readonly >
+
+		</tr>
+
+		<tr>
+			<th>PHONE</th>
+			<td><input type="text" name="phone"  class="form-control" value="{{data['updater'][0]['phone']}}"></td>
+		</tr>
+		<tr>
+			<th>EMAIL</th>
+			<td>
+			<input type="email" name="email"  class="form-control" value="{{data['updater'][0]['email']}}"></td>
+		</tr>
+		<tr>
+			<th>DESIGNATION</th>
+			<td>
+			<input type="text" name="designation"  class="form-control" value="{{data['updater'][0]['designation']}}"></td>
+		</tr>
+
+		<tr>
+			<td colspan="2" align="center"><input type="submit" name="update" value="UPDATE" class="btn btn-primary"></td>
+		</tr>
+	</table>
+
+
+
+
+		{% else %}
+
+		<h1 style="margin-top: -5em">MANAGE STAFFS</h1>	
+
+		<table class="table" style="width: 600px;font-size: 20px">
+		<tr>
+			<th>FIRST NAME</th>
+			<td><input type="text" name="fname"  class="form-control"></td>
+		</tr>
+		<tr>
+			<th>LAST NAME</th>
+			<td><input type="text" name="lname"  class="form-control" id="lat">
+			
+		</tr>
+	
+		
+		<tr>
+			<th>PHONE</th>
+			<td><input type="text" name="phone"  class="form-control"></td>
+		</tr>
+		<tr>
+			<th>EMAIL</th>
+			<td>
+			<input type="email" name="email"  class="form-control"></td>
+		</tr>
+		<tr>
+			<th>DESIGNATION</th>
+			<td>
+			<input type="text" name="designation"  class="form-control"></td>
+		</tr>
+
+		<tr>
+			<th>USER NAME</th>
+			<td><input type="text" name="uname"  minlength="5" placeholder="User Name Must Be Atleast 5 Charecter " class="form-control" ></td>
+		</tr>
+		<tr>
+			<th>PASSWORD</th>
+			<td><input type="password" name="password"  minlength="8" placeholder="Password Must Be Atleast 8 Charecter" class="form-control"></td>
+		</tr>
+		<tr>
+			<td colspan="2" align="center"><input type="submit" name="submit" value="register" class="btn btn-primary"></td>
+		</tr>
+	</table>
+
+	  <center>
+                            	<form>
+
+
+
+		{% if data['staff'] %}
+		<h1>STAFFS ADDED IN OUR SYSTEM</h1>
+		<table class="table" style="width: 600px;font-size: 20px" bgcolor="white">
+			<tr>
+				<th>FIRST NAME</th>
+				<th>LAST NAME</th>
+				<th>PLACE</th>
+				<th>PHONE</th>
+				<th>EMAIL</th>
+				<th>DESIGNATION</th>
+			</tr>
+			{% for row in data['staff'] %}
+			<tr>
+				<td>{{ row['firstname'] }}</td>
+				<td>{{row ['lastname']}}</td>
+				<td>{{ row['place']}}</td>
+				<td>{{row['phone']}}</td>
+				<td>{{row['email']}}</td>
+				<td>{{row['designation']}}</td>
+				<td><a href="?action=update&id={{ row['staff_id'] }}" class="btn btn-warning">UPDATE</a></td>
+				<td><a href="?action=delete&id={{ row['staff_id'] }}" class="btn btn-danger" >DELETE</a></td>
+			</tr>
+			{% endfor%}
+		</table>
+		{% else %}
+		<h2>NO STAFFS ADDED IN OUR SYSTEM</h2>
+		{% endif %}
+		{% endif %}
+	</form>
+
+						</center>
+		</center>
+
+                </div>
+            </div>
+          </div>
+          <!-- // Item -->
+        </div>
+    </div>
+   
+
+
+                          
+
+    
+{% include 'footer.html' %}

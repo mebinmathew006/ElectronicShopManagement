@@ -1,0 +1,79 @@
+{% include 'adminheader.html' %}
+
+<div class="main-banner header-text" id="top">
+        <div class="Modern-Slider">
+          <!-- Item -->
+          <div class="item">
+            <div class="img-fill" style="height: auto;">
+                <img src="/static/assets/images/e6.jpg" alt="">
+                <div class="text-content">
+                  <!-- <h3>  Chat Bot For College </h3> -->
+<center>
+	<form method="post">
+{% if data['rid'] %}
+<table>
+	<H1 style="margin-top: -10em">ASSIGN TO STAFF</H1>
+	<tr>
+		<th>CHOOSE STAFF</th>
+		<td><select name="staff">
+
+			 {% for row in data['staff'] %}
+			<option value="{{row['staff_id']}}">{{row['firstname']}} {{row['lastname']}}</option>
+			{% endfor %}
+		</select></td>
+		<tr>
+			<td colspan="2" align="center"><input type="submit" name="submit" value="ASSIGN"></td>
+		</tr>
+	</tr>
+</table>
+
+
+{% elif data['request'] %}
+		<h1 style="margin-top: -10em">VIEW REQUESTS</h1>
+		<table class="table" width="1000px" bgcolor="white">
+			<tr>
+				<th>SL.NO</th>
+				<th>CUSTOMER NAME</th>
+				<th>PHONE</th>
+				<th>EMAIL</th>
+				<th>DEVICE NAME</th>
+				<th>BRAND NAME</th>
+				<th>CATEGORY</th>
+				<th>SUBCATEGORY</th>
+				<TH>SUBJECT</TH>
+				<TH>FAULTS</TH>	
+
+			</tr>
+			{% for row in data['request'] %}
+			<tr>
+				<td>{{loop.index}}</td>
+				<td>{{row['firstname']}} {{row['lastname']}}</td>
+				<td>{{ row['phone'] }}</td>
+				<TD>{{row['email']}}</TD>
+				<td>{{row['devicename']}}</td>
+				<td>{{row['brand_name']}}</td>
+				<td>{{row['category']}}</td>
+				<td>{{row['subcategory']}}</td>
+				<td>{{row['subject']}}</td>
+				<td>{{row['faults']}}</td>
+				{% if row['status']=='initial payment paid'%}
+				<td><a href="?action=assign&rid={{row['request_id']}}">ASSIGN TO STAFF</a></td>
+				{% else %}
+				<td>{{row['status']}}</td>
+				{% endif %}
+			</tr>
+			{% endfor%}
+		</table>
+		{% else %}
+		<h2>NO REQUESTS </h2>
+		{% endif %}
+		</form>
+</center>
+           </div>
+            </div>
+          </div>
+          <!-- // Item -->
+        </div>
+    </div>
+
+{% include 'footer.html' %}

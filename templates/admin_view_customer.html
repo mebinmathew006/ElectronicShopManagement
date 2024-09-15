@@ -1,0 +1,51 @@
+
+{% include 'adminheader.html' %}
+<div class="main-banner header-text" id="top">
+        <div class="Modern-Slider">
+          <!-- Item -->
+          <div class="item">
+            <div class="img-fill" style="height: auto;">
+                <img src="/static/assets/images/e6.jpg" alt="">
+                <div class="text-content">
+                  <!-- <h3>  Chat Bot For College </h3> -->
+                  
+               	 <center>
+              	<form method="post">
+
+		{% if data['customer'] %}
+		<h1 style="margin-top: -10em">CUSTOMERS IN OUR SYSTEM</h1>
+		<table class="table" style="width: 900px;font-size: 20px">
+			<tr>
+				<th>FIRST NAME</th>
+				<th>LAST NAME</th>
+				<th>PLACE</th>
+				<th>PHONE</th>
+				<th>EMAIL</th>
+			</tr>
+			{% for row in data['customer'] %}
+			<tr>
+				<td>{{ row['firstname'] }}</td>
+				<td>{{row ['lastname']}}</td>
+				<td>{{ row['place']}}</td>
+				<td>{{row['phone']}}</td>
+				<td>{{row['email']}}</td>
+			</tr>
+			{% endfor%}
+		</table>
+		{% else %}
+		<h2>NO CUTOMERS REGISTERED IN OUR SYSTEM</h2>
+		{% endif %}
+
+		</form>
+			      </center>
+                  
+                </div>
+            </div>
+          </div>
+         
+          
+          <!-- // Item -->
+        </div>
+</div>
+
+{% include 'footer.html' %}

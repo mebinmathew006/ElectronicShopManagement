@@ -1,0 +1,65 @@
+{% include 'adminheader.html' %}
+<div class="main-banner header-text" id="top">
+        <div class="Modern-Slider">
+          <!-- Item -->
+          <div class="item">
+            <div class="img-fill" style="height: auto;">
+                <img src="/static/assets/images/e6.jpg" alt="">
+                <div class="text-content">
+                  <!-- <h3>  Chat Bot For College </h3> -->
+<center>
+	<form method="post">
+
+
+
+		<h1 style="margin-top: -5em">MANAGE {{data['cat']}}</h1>
+
+		<table class="table" style="width:  700px">
+		<tr>
+			<th>SUB CATEGORY</th>
+			<td><input type="text" name="subcat"  class="form-control"></td>
+		</tr>
+		
+		<tr>
+			<td colspan="2" align="center"><input type="submit" name="submit" value="SUBMIT"></td>
+		</tr>
+
+
+		</table>
+
+
+		{% if data['subcat'] %}
+		<h1>SUBCATEGORIES OF CATEGORY -{{data['cat']}}</h1>
+		<table class="table" width="600px" bgcolor="white">
+			<tr>
+				<th>SL.NO</th>
+				<th>CATEGORY</th>
+				
+				<TH>DELETE</TH>
+			</tr>
+			{% for row in data['subcat'] %}
+			<tr>
+				<td>{{loop.index}}</td>
+				<td>{{ row['subcategory'] }}</td>
+				<td><a href="?action=delete&id={{ row['subcategory_id'] }}&catid={{data['catid']}}&cat={{data['cat']}}" class="btn btn-danger" >DELETE</a></td>
+				
+			</tr>
+			{% endfor%}
+		</table>
+		{% else %}
+		<h2>NO SUBCATEGORIES ADDED TO CATEGORY -{{data['cat']}}</h2>
+		{% endif %}
+	
+	</form>
+</center>
+
+
+                </div>
+            </div>
+          </div>
+          <!-- // Item -->
+        </div>
+    </div>
+
+
+{% include 'footer.html' %}

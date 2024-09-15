@@ -1,0 +1,38 @@
+{% include 'customerheader.html' %}
+<div class="main-banner header-text" id="top">
+        <div class="Modern-Slider">
+          <!-- Item -->
+          <div class="item">
+            <div class="img-fill">
+                <img src="/static/assets/images/e6.jpg" alt="">
+                <div class="text-content">
+<center>
+	
+	<table>
+		
+		
+			{% if data['work'] %}
+			<h1>CONDITION/WORK DETAILS</h1>
+			<tr>
+			<th>CONDITION</th>
+			<td><input type="text" name="condition" value="{{data['work'][0]['condition']}}" readonly></td>
+			</tr>
+	
+			{% else %}
+		
+			<h1>NO WORK / CONDITION DETAILS ADDED</h1>
+	
+			{% endif %}
+		
+	</table>
+
+                </div>
+            </div>
+          </div>
+         
+          
+          <!-- // Item -->
+        </div>
+</div>
+                
+{% include 'footer.html' %}

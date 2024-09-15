@@ -1,0 +1,140 @@
+{% include 'adminheader.html' %}
+<div class="main-banner header-text" id="top">
+        <div class="Modern-Slider">
+          <!-- Item -->
+          <div class="item">
+            <div class="img-fill" style="height: auto;">
+                <img src="/static/assets/images/e6.jpg" alt="">
+                <div class="text-content">
+                  <!-- <h3>  Chat Bot For College </h3> -->
+        
+<center>
+	<form method="post">
+		{% if data['updater'] %}
+		<h1 style="margin-top: -10em">UPDATE DEVICE</h1>
+		
+		<table class="table" style="width:  700px">
+		<tr>
+			<th>DEVICE</th>
+			<td><input type="text" name="device"  class="form-control" value="{{data['updater'][0]['devicename']}}"></td>
+		</tr>
+		<tr>
+			<th>SUBCATEGORY</th>
+			<td>
+				<select name="subcat" class="form-control">
+					{% for row in data['subcat'] %}
+					{% if row['subcategory_id'] |int== data['updater'][0]['subcategory_id'] |int %}
+					<option value="{{row['subcategory_id']}}" selected>{{row['subcategory']}}</option>
+					{% else %}
+					<option value="{{row['subcategory_id']}}">
+						{{row['subcategory']}}
+					</option>
+					{% endif %}
+					{% endfor %}
+				</select>
+			</td>
+		</tr>
+		<tr>
+			<th>BRAND</th>
+			<td>
+				<select name="brand" class="form-control">
+					{% for row in data['brand'] %}
+					{% if row['brand_id'] |int== data['updater'][0]['brand_id'] |int %}
+					<option value="{{row['brand_id']}}" selected>{{row['brand_name']}}</option>
+					{% else %}
+					<option value="{{row['brand_id']}}">
+						{{row['brand_name']}}
+					</option>
+					{% endif %}
+					{% endfor %}
+				</select>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="2" align="center"><input type="submit" name="update" value="UPDATE" class="btn btn-primary"></td>
+		</tr>
+	</table>
+
+
+		{% else %}
+
+
+		<h1 style="margin-top: -10em">MANAGE DEVICE</h1>
+
+		<table class="table" style="width:  700px">
+		<tr>
+			<th>DEVICE</th>
+			<td><input type="text" name="device"  class="form-control"></td>
+		</tr>
+		<tr>
+			<th>SUBCATEGORY</th>
+			<td>
+				<select name="subcat" class="form-control">
+					{% for row in data['subcat'] %}
+					<option value="{{row['subcategory_id']}}">
+						{{row['subcategory']}}
+					</option>
+					{% endfor %}
+				</select>
+			</td>
+		</tr>
+		<tr>
+			<th>BRAND</th>
+			<td>
+				<select name="brand" class="form-control">
+					{% for row in data['brand'] %}
+					<option value="{{row['brand_id']}}">
+						{{row['brand_name']}}
+
+					</option>
+					{% endfor %}
+				</select>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="2" align="center"><input type="submit" name="submit" value="SUBMIT"></td>
+		</tr>
+
+
+		</table>
+
+
+		{% if data['device'] %}
+		<h1>DEVICES ADDED IN OUR SYSTEM</h1>
+		<table class="table" width="600px" bgcolor="white">
+			<tr>
+				<th>SL.NO</th>
+				<th>DEVICE NAME</th>
+				<th>BRAND NAME</th>
+				<th>CATEGORY</th>
+				<th>SUBCATEGORY</th>
+				<th>UPDATE</th>
+				<TH>DELETE</TH>
+			</tr>
+			{% for row in data['device'] %}
+			<tr>
+				<td>{{loop.index}}</td>
+				<td>{{row['devicename']}}</td>
+				<td>{{ row['brand_name'] }}</td>
+				<TD>{{row['category']}}</TD>
+				<td>{{row['subcategory']}}</td>
+				<td><a href="?action=update&id={{ row['device_id'] }}" class="btn btn-warning">UPDATE</a></td>
+				<td><a href="?action=delete&id={{ row['device_id'] }}" class="btn btn-danger" >DELETE</a></td>
+				
+			</tr>
+			{% endfor%}
+		</table>
+		{% else %}
+		<h2>NO DEVICES ADDED </h2>
+		{% endif %}
+		{% endif %}
+	</form>
+
+</center>
+  </div>
+            </div>
+          </div>
+        
+        </div>
+    </div>
+{% include 'footer.html' %}

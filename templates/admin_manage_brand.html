@@ -1,0 +1,79 @@
+{% include 'adminheader.html' %}
+<div class="main-banner header-text" id="top">
+        <div class="Modern-Slider">
+          <!-- Item -->
+          <div class="item">
+            <div class="img-fill" style="height: auto;">
+                <img src="/static/assets/images/e6.jpg" alt="">
+                <div class="text-content">
+                  <!-- <h3>  Chat Bot For College </h3> -->
+<center>
+	<form method="post">
+		{% if data['updater'] %}
+		<h1 style="margin-top: -5em">UPDATE BRAND</h1>
+		
+		<table class="table" style="width:  700px">
+		<tr>
+			<th>BRAND</th>
+			<td><input type="text" name="brand"  class="form-control" value="{{data['updater'][0]['brand_name']}}"></td>
+		</tr>
+		<tr>
+			<td colspan="2" align="center"><input type="submit" name="update" value="UPDATE" class="btn btn-primary"></td>
+		</tr>
+	</table>
+
+
+		{% else %}
+
+
+		<h1 style="margin-top: -5em">MANAGE BRAND</h1>
+
+		<table class="table" style="width:  700px">
+		<tr>
+			<th>BRAND</th>
+			<td><input type="text" name="brand_name"  class="form-control"></td>
+		</tr>
+		
+		<tr>
+			<td colspan="2" align="center"><input type="submit" name="submit" value="SUBMIT"></td>
+		</tr>
+
+
+		</table>
+
+
+		{% if data['brand'] %}
+		<h1>BRANDES ADDED IN OUR SYSTEM</h1>
+		<table class="table" width="600px" bgcolor="white">
+			<tr>
+				<th>SL.NO</th>
+				<th>BRAND</th>
+				<th>UPDATE</th>
+				<TH>DELETE</TH>
+			</tr>
+			{% for row in data['brand'] %}
+			<tr>
+				<td>{{loop.index}}</td>
+				<td>{{ row['brand_name'] }}</td>
+				<td><a href="?action=update&id={{ row['brand_id'] }}" class="btn btn-warning">UPDATE</a></td>
+				<td><a href="?action=delete&id={{ row['brand_id'] }}" class="btn btn-danger" >DELETE</a></td>
+				
+			</tr>
+			{% endfor%}
+		</table>
+		{% else %}
+		<h2>NO BRANDS ADDED </h2>
+		{% endif %}
+		{% endif %}
+	</form>
+</center>
+
+                </div>
+            </div>
+          </div>
+          <!-- // Item -->
+        </div>
+    </div>
+
+
+{% include 'footer.html' %}

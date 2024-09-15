@@ -1,0 +1,36 @@
+{% include 'adminheader.html' %}
+
+<div class="main-banner header-text" id="top">
+        <div class="Modern-Slider">
+          <!-- Item -->
+          <div class="item">
+            <div class="img-fill" style="height: auto;">
+                <img src="/static/assets/images/e6.jpg" alt="">
+                <div class="text-content">
+                  <!-- <h3>  Chat Bot For College </h3> -->
+<center>
+{% if data['rating']%}
+<h1>VIEW RATING</h1>
+<div style="overflow-y: auto;height: 160px">
+<table class="table" style="width: 800px">
+	<tr>
+		<th>CUSTOMER</th>
+		<th>BRANCH</th>
+		<th>RATE</th>
+		<th>REVIEW</th>
+		<th>DATE</th>
+	</tr>
+
+{% for row in data['rating'] %}
+<tr>
+	<td>{{row['first_name'] +" "+row['last_name']}}</td>
+	<td>{{row['branch_name']}}</td>
+	<td>{{row['rating_point']}}</td>
+	<td>{{row['review_comment']}}</td>
+	<td>{{row['review_date']}}</td>
+</tr>
+{% endfor %}
+</table>
+{% endif %}
+</center>
+{% include 'footer.html' %}
